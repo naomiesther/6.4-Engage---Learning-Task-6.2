@@ -1,0 +1,133 @@
+:root {
+    --bg1: #FFF7FB;
+    --bg2: #FAFFF7;
+    --card: #FFFFFF;
+    --muted: #8C6A86;
+    --shadow: 0 8px 20px rgba(160,130,160,0.1);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(120deg, #ffe7ff, #ffdff7, #ffeefc);
+    background-size: 300% 300%;
+    animation: bgfade 20s ease-in-out infinite;
+}
+
+@keyframes bgfade {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.svg-wrap {
+    width: 300px;
+    height: 300px;
+}
+
+/* Central orb pulsing */
+.orb {
+    transform-origin: 150px 150px;
+    animation: pulseOrb 6s ease-in-out infinite;
+}
+
+@keyframes pulseOrb {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+}
+
+/* Floating rings */
+.ring {
+    animation: rotateRing linear infinite;
+    transform-origin: 150px 150px;
+}
+.r1 { animation-duration: 18s; }
+.r2 { animation-duration: 22s; }
+
+@keyframes rotateRing {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Floating petals/diamonds */
+.petal {
+    fill: url(#petalGrad);
+    opacity: 0.85;
+    animation: floatPetal ease-in-out infinite;
+}
+.petal1 { animation-duration: 6s; animation-delay: 0s; }
+.petal2 { animation-duration: 7s; animation-delay: 1s; }
+.petal3 { animation-duration: 5.5s; animation-delay: 0.5s; }
+.petal4 { animation-duration: 6.5s; animation-delay: 0.2s; }
+.petal5 { animation-duration: 7.5s; animation-delay: 0.8s; }
+
+@keyframes floatPetal {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(10deg); }
+}
+
+/* Floating small orbs */
+.orbSmall {
+    fill: rgba(255, 200, 230, 0.6);
+    animation: driftOrb ease-in-out infinite;
+}
+.orb1 { animation-duration: 12s; animation-delay: 0s; }
+.orb2 { animation-duration: 14s; animation-delay: 2s; }
+.orb3 { animation-duration: 10s; animation-delay: 1s; }
+
+@keyframes driftOrb {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(8px, -6px); }
+}
+
+/* Ribbons */
+.ribbon {
+    stroke: rgba(255, 180, 230, 0.4);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-linecap: round;
+    animation: moveRibbon linear infinite;
+}
+.ribbon1 { animation-duration: 18s; animation-delay: 0s; }
+.ribbon2 { animation-duration: 20s; animation-delay: 3s; }
+
+@keyframes moveRibbon {
+    0% { transform: translateX(0px) translateY(0px); }
+    50% { transform: translateX(10px) translateY(-5px); }
+    100% { transform: translateX(0px) translateY(0px); }
+}
+
+/* Text styling */
+.text h1 {
+    margin: 12px 0 0;
+    font-size: 20px;
+    color: #6B4B6B;
+}
+
+.text p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+}
